@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دار هب الريح | مصراتة</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #fef08a;
+            --glass: rgba(15, 23, 42, 0.78);
+            --card-glass: rgba(30, 41, 59, 0.85);
+            --border: rgba(212, 175, 55, 0.35);
+            --text: #f8fafc;
+            --danger: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body {
+            background: linear-gradient(rgba(9, 13, 22, 0.82), rgba(9, 13, 22, 0.90)),
+                        url('https://unsplash.com') center/cover fixed;
+            color: var(--text); min-height: 100vh; padding: 16px;
+        }
+        #loginOverlay {
+            position: fixed; inset: 0; background: rgba(9, 13, 22, 0.96); backdrop-filter: blur(10px);
+            z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px;
+        }
+        .login-box {
+            background: var(--card-glass); border: 2px solid var(--gold); border-radius: 24px;
+            padding: 35px 25px; max-width: 380px; width: 100%; text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+        }
+        .login-box h2 { font-family: 'Amiri', serif; color: var(--gold); font-size: 2.4rem; margin-bottom: 8px; }
+        .login-box input {
+            width: 100%; padding: 14px; margin: 18px 0; border-radius: 12px;
+            border: 1px solid var(--gold); background: rgba(15, 23, 42, 0.9);
+            color: #fff; font-size: 1.3rem; text-align: center; letter-spacing: 5px;
+        }
+        .app-container { max-width: 820px; margin: 0 auto; }
+        .hero-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.92));
+            border: 1px solid var(--border); border-radius: 24px; padding: 28px 20px;
+            text-align: center; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+        }
+        .hero-badge {
+            display: inline-block; background: rgba(212, 175, 55, 0.15); color: var(--gold);
+            padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+            border: 1px solid var(--border); margin-bottom: 10px;
+        }
+        .hero-card h1 { font-family: 'Amiri', serif; font-size: 3rem; color: var(--gold); margin-bottom: 6px; text-shadow: 0 4px 15px rgba(212, 175, 55, 0.35); }
+        .hero-card p { color: var(--gold-light); font-size: 1.15rem; font-weight: 500; }
+        .dashboard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 25px; }
+        @media (min-width: 640px) { .dashboard-grid { grid-template-columns: repeat(3, 1fr); } }
+        .dash-tile {
+            background: var(--card-glass); border: 1px solid var(--border); border-radius: 20px;
+            padding: 22px 15px; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 10px; text-decoration: none; color: var(--text);
+            cursor: pointer; transition: all 0.25s ease; backdrop-filter: blur(6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+        .dash-tile:hover { transform: translateY(-4px); border-color: var(--gold); background: rgba(212, 175, 55, 0.16); }
+        .tile-icon {
+            width: 52px; height: 52px; border-radius: 16px; background: rgba(212, 175, 55, 0.15);
+            display: flex; align-items: center; justify-content: center; font-size: 1.7rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .tile-title { font-size: 1.05rem; font-weight: 700; text-align: center; }
+        .btn-gold { background: linear-gradient(135deg, #d4af37, #b5952f); color: #090d16; border: none; padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; }
+        .
+        .btn-whatsapp { background: #25d366; color: #fff; border: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.95rem; }
+    .section-box { display: none; background: var(--card-glass); border: 1px solid var(--gold); border-radius: 22px; padding: 22px; margin-bottom: 22px; backdrop-filter: blur(8px); }
+    .section-box.active { display: block; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 18px; }
+    .section-header h2 { color: var(--gold); font-size: 1.35rem; }
+    .close-btn { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid var(--danger); padding: 6px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    .input-group { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+    .input-group input { flex: 1; min-width: 130px; padding: 12px; border-radius: 10px; border: 1px solid #475569; background: rgba(15, 23, 42, 0.9); color: #fff; }
+    ul.styled-list { list-style: none; }
+    ul.styled-list li { background: rgba(15, 23, 42, 0.75); padding: 12px 15px; border-radius: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; border-right: 4px solid var(--gold); }
+    .del-btn { background: var(--danger); color: #fff; border: none; padding: 5px 10px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
+    .total-badge { background: rgba(212, 175, 55, 0.18); color: var(--gold); padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 1.1rem; margin-top: 10px; display: inline-block; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+    <div id="loginOverlay">
+        <div class="login-box">
+            <h2>دار هب الريح</h2>
+            <p>أدخل رمز الدخول الخاص بأعضاء الدار</p>
+            <input type="password" id="sitePassInput" placeholder="••••" onkeypress="if(event.key==='Enter') checkSitePass()">
+            <button class="btn-gold" style="width: 100%;" onclick="checkSitePass()">دخول</button>
+            <p id="sitePassError" style="color: var(--danger); margin-top: 10px; display: none;">الرمز غير صحيح!</p>
+        </div>
+    </div>
+<div class="app-container">
+    <div class="hero-card">
+        <span class="hero-badge">📍 مصراتة • استراحة الشباب</span>
+        <h1>دار هب الريح</h1>
+        <p>أهلاً وسهلاً بكم في دار هب الريح</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <button class="dash-tile" onclick="openSection('tarneeb')">
+            <div class="tile-icon">🃏</div>
+            <div class="tile-title">سجل الطرنيب</div>
+        </button>
+        <button class="dash-tile" onclick="openSection('cleaning')">
+            <div class="tile-icon">🧹</div>
+            <div class="tile-title">جدول النظافة</div>
+        </button>
+        <button class="dash-tile" onclick="openSection('dinners')">
+            <div class="tile-icon">🍖</div>
+            <div class="tile-title">جدول العشاوات</div>
+        </button>
+        <button class="dash-tile" onclick="openAdminSection('expenses')">
+            <div class="tile-icon">💰</div>
+            <div class="tile-title">مصاريف الدار 🔒</div>
+        </button>
+        <button class="dash-tile" onclick="openAdminSection('needs')">
+            <div class="tile-icon">🛒</div>
+            <div class="tile-title">نواقص الدار 🔒</div>
+        </button>
+        <a class="dash-tile" href="https://google.com" target="_blank">
+            <div class="tile-icon">📍</div>
+            <div class="tile-title">موقع الدار</div>
+        </a>
+    </div>
+    <div id="sec-tarneeb" class="section-box">
+        <div class="section-header"><h2>🃏 سجل الطرنيب</h2><button class="close-btn" onclick="closeAll()">إغلاق</button></div>
+        <div class="input-group">
+            <input type="text" id="team1Name" placeholder="الفريق الأول" value="لنا">
+            <input type="number" id="team1Score" placeholder="نقاطنا">
+            <input type="text" id="team2Name" placeholder="الفريق الثاني" value="لهم">
+            <input type="number" id="team2Score" placeholder="نقاطهم">
+            <button class="btn-gold" onclick="addTarneeb()">إضافة جولة</button>
+        </div>
+        <ul id="tarneebList" class="styled-list"></ul>
+    </div>
+
+    <div id="sec-cleaning" class="section-box">
+        <div class="section-header"><h2>🧹 جدول النظافة الأسبوعي</h2><button class="close-btn" onclick="closeAll()">إغلاق</button></div>
+        <div class="input-group">
+            <input type="text" id="cleanDay" placeholder="اليوم (مثلاً: الخميس)">
+            <input type="text" id="cleanPerson" placeholder="المسؤول عن النظافة">
+            <button class="btn-gold" onclick="addItem('cleaning', 'cleanDay', 'cleanPerson')">إضافة</button>
+        </div>
+        <ul id="cleaningList" class="styled-list"></ul>
+        <button class="btn-whatsapp" onclick="sendWhatsApp('cleaning')">📲 إرسال تذكير النظافة للواتساب</button>
+    </div>
+
+    <div id="sec-dinners" class="section-box">
+        <div class="section-header"><h2>🍖 جدول العشاوات</h2><button class="close-btn" onclick="closeAll()">إغلاق</button></div>
+        <div class="input-group">
+            <input type="text" id="dinnerDay" placeholder="اليوم / التاريخ">
+            <input type="text" id="dinnerDetails" placeholder="المسؤول ونوع العشاء">
+            <button class="btn-gold" onclick="addItem('dinners', 'dinnerDay', 'dinnerDetails')">إضافة</button>
+        </div>
+        <ul id="dinnersList" class="styled-list"></ul>
+    </div>
+
+    <div id="sec-expenses" class="section-box">
+        <div class="section-header"><h2>💰 مصاريف الدار</h2><button class="close-btn" onclick="closeAll()">إغلاق</button></div>
+        <div class="input-group">
+            <input type="text" id="expTitle" placeholder="البيان">
+            <input type="number" id="expAmount" placeholder="القيمة (د.ل)">
+            <button class="btn-gold" onclick="addExpense()">إضافة مصروف</button>
+        </div>
+        <ul id="expensesList" class="styled-list"></ul>
+        <div class="total-badge">الإجمالي: <span id="expTotal">0</span> د.ل</div><br>
+        <button class="btn-whatsapp" onclick="sendWhatsApp('expenses')">📲 إرسال كشف المصاريف للواتساب</button>
+    </div>
+
+    <div id="sec-needs" class="section-box">
+        <div class="section-header"><h2>🛒 نواقص الدار</h2><button class="close-btn" onclick="closeAll()">إغلاق</button></div>
+        <div class="input-group">
+            <input type="text" id="needItem" placeholder="اسم الغرض الناقص">
+            <input type="text" id="needQty" placeholder="الكمية المطلوبة">
+            <button class="btn-gold" onclick="addItem('needs', 'needItem', 'needQty')">إضافة للنواقص</button>
+        </div>
+        <ul id="needsList" class="styled-list"></ul>
+        <button class="btn-whatsapp" onclick="sendWhatsApp('needs')">📲 إرسال قائمة النواقص للواتساب</button>
+    </div>
+</div>
+
+<script>
+    function checkSitePass() {
+        if (document.getElementById('sitePassInput').value === '2026') {
+            document.getElementById('loginOverlay').style.display = 'none';
+            sessionStorage.setItem('dar_unlocked', 'true');
+        } else {
+            document.getElementById('sitePassError').style.display = 'block';
+        }
+    }
+    if (sessionStorage.getItem('dar_unlocked') === 'true') document.getElementById('loginOverlay').style.display = 'none';
+
+    function closeAll() { document.querySelectorAll('.section-box').forEach(function(s) { s.classList.remove('active'); }); }
+    function openSection(id) { closeAll(); document.getElementById('sec-' + id).classList.add('active'); }
+
+    var adminUnlocked = false;
+    function openAdminSection(id) {
+        if (!adminUnlocked) {
+            if (prompt('أدخل رمز المسؤول:') === '1234') adminUnlocked = true;
+            else return alert('رمز المسؤول غير صحيح!');
+        }
+        openSection(id);
+    }
+
+    var db = JSON.parse(localStorage.getItem('darHabAlReehDB')) || { tarneeb: [], cleaning: [], dinners: [], expenses: [], needs: [] };
+    function saveDB() { localStorage.setItem('darHabAlReehDB', JSON.stringify(db)); renderAll(); }
+function addTarneeb() {
+        var t1 = document.getElementById('team1Name').value || 'لنا', s1 = document.getElementById('team1Score').value;
+        var t2 = document.getElementById('team2Name').value || 'لهم', s2 = document.getElementById('team2Score').value;
+        if (!s1 || !s2) return alert('أدخل النقاط');
+        db.tarneeb.push({ text: t1 + ' (' + s1 + ') - ' + t2 + ' (' + s2 + ')' });
+        document.getElementById('team1Score').value = ''; document.getElementById('team2Score').value = '';
+        saveDB();
+    }
+    function addItem(key, id1, id2) {
+        var v1 = document.getElementById(id1).value.trim(), v2 = document.getElementById(id2).value.trim();
+        if (!v1 || !v2) return alert('عبّئ الحقلين');
+        db[key].push({ col1: v1, col2: v2 });
+        document.getElementById(id1).value = ''; document.getElementById(id2).value = '';
+        saveDB();
+    }
+    function addExpense() {
+        var title = document.getElementById('expTitle').value.trim(), amount = parseFloat(document.getElementById('expAmount').value);
+        if (!title || isNaN(amount)) return alert('أدخل البيان والقيمة');
+        db.expenses.push({ title: title, amount: amount });
+        document.getElementById('expTitle').value = ''; document.getElementById('expAmount').value = '';
+        saveDB();
+    }
+    function deleteItem(key, i) { db[key].splice(i, 1); saveDB(); }
+    function renderAll() {
+        document.getElementById('tarneebList').innerHTML = db.tarneeb.map(function(x, i) { return '<li><span>' + x.text + '</span><button class="del-btn" onclick="deleteItem(\'tarneeb\',' + i + ')">حذف</button></li>'; }).join('');
+        document.getElementById('cleaningList').innerHTML = db.cleaning.map(function(x, i) { return '<li><span><strong>' + x.col1 + ':</strong> ' + x.col2 + '</span><button class="del-btn" onclick="deleteItem(\'cleaning\',' + i + ')">حذف</button></li>'; }).join('');
+        document.getElementById('dinnersList').innerHTML = db.dinners.map(function(x, i) { return '<li><span><strong>' + x.col1 + ':</strong> ' + x.col2 + '</span><button class="del-btn" onclick="deleteItem(\'dinners\',' + i + ')">حذف</button></li>'; }).join('');
+        var total = 0;
+        document.getElementById('expensesList').innerHTML = db.expenses.map(function(x, i) { total += x.amount; return '<li><span>' + x.title + ' — <strong>' + x.amount + ' د.ل</strong></span><button class="del-btn" onclick="deleteItem(\'expenses\',' + i + ')">حذف</button></li>'; }).join('');
+        document.getElementById('expTotal').innerText = total;
+        document.getElementById('needsList').innerHTML = db.needs.map(function(x, i) { return '<li><span>' + x.col1 + ' (' + x.col2 + ')</span><button class="del-btn" onclick="deleteItem(\'needs\',' + i + ')">حذف</button></li>'; }).join('');
+    }
+
+    function sendWhatsApp(type) {
+        var msg = '';
+        if (type === 'cleaning') {
+            msg = '🧹 *تذكير نظافة دار هب الريح:*\n\nالسلام عليكم ورحمة الله، نذكّركم بجدول النظافة:\n';
+            db.cleaning.forEach(function(c) { msg += '• *' + c.col1 + ':* ' + c.col2 + '\n'; });
+            msg += '\nيرجى الالتزام بالترتيب والنظافة قبل المغادرة، بارك الله فيكم 🌹';
+        } else if (type === 'expenses') {
+            if (!db.expenses.length) return alert('القائمة فارغة!');
+            msg = '💰 *مصاريف دار هب الريح:*\n\n';
+            var t = 0;
+            db.expenses.forEach(function(e, i) { msg += (i + 1) + '. ' + e.title + ': ' + e.amount + ' د.ل\n'; t += e.amount; });
+            msg += '\n*الإجمالي:* ' + t + ' د.ل';
+        } else if (type === 'needs') {
+            if (!db.needs.length) return alert('القائمة فارغة!');
+            msg = '🛒 *نواقص دار هب الريح:*\n\n';
+            db.needs.forEach(function(n, i) { msg += (i + 1) + '. ' + n.col1 + ' (' + n.col2 + ')\n'; });
+        }
+        window.open('https://whatsapp.com' + encodeURIComponent(msg), '_blank');
+    }
+    renderAll();
+</script>
+</body>
+</html>
