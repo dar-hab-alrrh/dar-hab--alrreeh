@@ -18,7 +18,7 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
         body {
             background: linear-gradient(rgba(9, 13, 22, 0.82), rgba(9, 13, 22, 0.90)),
-                        url('https://unsplash.com') center/cover fixed;
+                   url('majlis.jpg') center/cover fixed;
             color: var(--text); min-height: 100vh; padding: 16px;
         }
         #loginOverlay {
@@ -69,8 +69,8 @@
         .btn-gold { background: linear-gradient(135deg, #d4af37, #b5952f); color: #090d16; border: none; padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 1rem; cursor: pointer; }
         .
         .btn-whatsapp { background: #25d366; color: #fff; border: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 0.95rem; }
-    .section-box { display: none; background: var(--card-glass); border: 1px solid var(--gold); border-radius: 22px; padding: 22px; margin-bottom: 22px; backdrop-filter: blur(8px); }
-    .section-box.active { display: block; }
+  .section-box { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 92%; max-width: 550px; max-height: 85vh; overflow-y: auto; z-index: 5000; background: #131b2b; border: 2px solid var(--gold); border-radius: 22px; padding: 22px; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.82); }
+.section-box.active { display: block; }
     .section-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 18px; }
     .section-header h2 { color: var(--gold); font-size: 1.35rem; }
     .close-btn { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid var(--danger); padding: 6px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; }
@@ -205,7 +205,7 @@
         openSection(id);
     }
 
-    var db = JSON.parse(localStorage.getItem('darHabAlReehDB')) || { tarneeb: [], cleaning: [], dinners: [], expenses: [], needs: [] };
+var db = JSON.parse(localStorage.getItem('darHabAlReehDB'))  { tarneeb: [], cleaning: [], dinners: [], expenses: [], needs: [] }; if (!db.cleaning  db.cleaning.length === 0) { db.cleaning = [ {col1:"محمد النائس", col2:"الدور 1"}, {col1:"كاسر", col2:"الدور 2"}, {col1:"مضر", col2:"الدور 3"}, {col1:"عمر", col2:"الدور 4"}, {col1:"أحمد العصاوي", col2:"الدور 5"}, {col1:"هيثم", col2:"الدور 6"}, {col1:"مالك", col2:"الدور 7"}, {col1:"عبدالله", col2:"الدور 8"}, {col1:"مصطفى", col2:"الدور 9"} ]; }
     function saveDB() { localStorage.setItem('darHabAlReehDB', JSON.stringify(db)); renderAll(); }
 function addTarneeb() {
         var t1 = document.getElementById('team1Name').value || 'لنا', s1 = document.getElementById('team1Score').value;
